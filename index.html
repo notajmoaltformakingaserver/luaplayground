@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web Learning Playground</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+    button { padding: .5rem .8rem; cursor: pointer; }
+    .done { text-decoration: line-through; color: #666; }
+  </style>
+</head>
+<body>
+  <h1>Todo Playground</h1>
+  <input id="todoInput" placeholder="Learn HTML">
+  <button id="addButton">Add</button>
+  <ul id="todoList"></ul>
+
+  <script>
+    const input = document.querySelector('#todoInput');
+    const button = document.querySelector('#addButton');
+    const list = document.querySelector('#todoList');
+
+    function addTodo() {
+      if (!input.value.trim()) return;
+      const item = document.createElement('li');
+      item.textContent = input.value;
+      item.addEventListener('click', () => item.classList.toggle('done'));
+      list.append(item);
+      input.value = '';
+    }
+
+    button.addEventListener('click', addTodo);
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') addTodo();
+    });
+  </script>
+</body>
+</html>
+
+<!-- Exercises: add delete buttons, persist todos with localStorage, and style them with CSS. -->
